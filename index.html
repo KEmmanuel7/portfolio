@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kayla Emmanuel | Brand & Growth Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #12192C;
+      --coral: #E8612C;
+      --cream: #F6F3EE;
+      --mid: #E8E3DB;
+      --muted: #8A8D96;
+      --text: #1E2230;
+      --light-text: #5A5D6A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(18, 25, 44, 0.97);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 60px;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-logo span { color: var(--coral); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #9AA0B0;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--coral); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      padding: 120px 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 40%, rgba(232,97,44,0.06) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 2px;
+      background: var(--coral);
+    }
+
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: 1.08;
+      color: #fff;
+      letter-spacing: -1px;
+      margin-bottom: 28px;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--coral);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: #9AA0B0;
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 44px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--coral);
+      color: #fff;
+      padding: 14px 32px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: #D4531F; transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 14px 32px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--coral); color: var(--coral); }
+
+    .hero-stats {
+      position: absolute;
+      bottom: 60px;
+      right: 60px;
+      display: flex;
+      gap: 48px;
+    }
+
+    .hero-stat { text-align: right; }
+
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .hero-stat-num span { color: var(--coral); }
+
+    .hero-stat-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* SECTION SHARED */
+    section { padding: 100px 60px; }
+
+    .section-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--coral);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.15;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .section-intro {
+      font-size: 15px;
+      color: var(--light-text);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 60px;
+    }
+
+    /* EXPERTISE */
+    .expertise { background: var(--cream); }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--mid);
+    }
+
+    .expertise-card {
+      background: var(--cream);
+      padding: 40px 36px;
+      transition: background 0.2s;
+    }
+
+    .expertise-card:hover { background: #fff; }
+
+    .expertise-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .expertise-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .expertise-card p {
+      font-size: 13px;
+      color: var(--light-text);
+      line-height: 1.65;
+    }
+
+    .expertise-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      background: var(--mid);
+      color: var(--light-text);
+      padding: 3px 10px;
+      border-radius: 2px;
+    }
+
+    /* CASE STUDIES */
+    .case-studies { background: #fff; }
+
+    .case-study {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-bottom: 4px;
+      background: var(--mid);
+    }
+
+    .case-study:last-child { margin-bottom: 0; }
+
+    .case-study-content {
+      background: var(--cream);
+      padding: 56px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .case-study.reverse .case-study-content { order: 2; }
+    .case-study.reverse .case-study-visual { order: 1; }
+
+    .case-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 14px;
+    }
+
+    .case-study-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .case-study-content p {
+      font-size: 13.5px;
+      color: var(--light-text);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .case-metrics {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+
+    .metric {}
+
+    .metric-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .metric-num span { color: var(--coral); }
+
+    .metric-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .case-study-visual {
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 52px 44px;
+      gap: 16px;
+      min-height: 380px;
+    }
+
+    .case-study-visual.coral-bg { background: var(--coral); }
+    .case-study-visual.mid-bg { background: var(--mid); }
+
+    .visual-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+    }
+
+    .visual-label.dark { color: var(--muted); }
+
+    .website-list {
+      list-style: none;
+      width: 100%;
+    }
+
+    .website-list li {
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 0;
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .website-list li:first-child { border-top: 1px solid rgba(255,255,255,0.1); }
+
+    .website-list li span {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--coral);
+    }
+
+    .seo-visual {
+      text-align: center;
+    }
+
+    .seo-bar-wrap {
+      width: 200px;
+      margin: 0 auto 20px;
+    }
+
+    .seo-bar-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .seo-bar-track {
+      background: rgba(255,255,255,0.12);
+      height: 6px;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .seo-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--coral);
+    }
+
+    .seo-score {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 52px;
+      line-height: 1;
+    }
+
+    .seo-score span { color: var(--coral); }
+
+    .seo-arrow {
+      font-size: 28px;
+      color: rgba(255,255,255,0.3);
+      margin: 8px 0;
+    }
+
+    /* WRITING */
+    .writing { background: var(--navy); }
+
+    .writing .section-title { color: #fff; }
+    .writing .section-intro { color: #9AA0B0; }
+
+    .writing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+
+    .writing-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 40px 36px;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+      display: block;
+    }
+
+    .writing-card:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(232,97,44,0.4);
+    }
+
+    .writing-card-type {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 14px;
+    }
+
+    .writing-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      letter-spacing: -0.2px;
+    }
+
+    .writing-card p {
+      font-size: 13px;
+      color: #9AA0B0;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .writing-card-link {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--coral);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .writing-card-link::after {
+      content: '→';
+      transition: transform 0.2s;
+    }
+
+    .writing-card:hover .writing-card-link::after { transform: translateX(4px); }
+
+    .writing-newsletter {
+      margin-top: 2px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 40px 36px;
+    }
+
+    .writing-newsletter h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .writing-newsletter p {
+      font-size: 13px;
+      color: #9AA0B0;
+      line-height: 1.65;
+      margin-bottom: 20px;
+      max-width: 620px;
+    }
+
+    .newsletter-samples {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-tag {
+      font-size: 11px;
+      font-weight: 500;
+      background: rgba(232,97,44,0.15);
+      border: 1px solid rgba(232,97,44,0.3);
+      color: #F4A07A;
+      padding: 6px 14px;
+      border-radius: 2px;
+    }
+
+    /* BRANDS */
+    .brands { background: var(--cream); }
+
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: var(--mid);
+    }
+
+    .brand-card {
+      background: var(--cream);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .brand-card:hover { background: #fff; }
+
+    .brand-industry {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--coral);
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .brand-desc {
+      font-size: 12px;
+      color: var(--light-text);
+      line-height: 1.55;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: var(--navy);
+      text-align: center;
+      padding: 100px 60px;
+    }
+
+    .contact .section-eyebrow { justify-content: center; }
+    .contact .section-eyebrow::before { display: none; }
+
+    .contact .section-title { color: #fff; text-align: center; }
+
+    .contact-sub {
+      font-size: 15px;
+      color: #9AA0B0;
+      max-width: 480px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0C1220;
+      padding: 28px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: #4A4F60;
+    }
+
+    footer a {
+      font-size: 12px;
+      color: #4A4F60;
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--coral); }
+
+    /* SCROLL FADE */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      section { padding: 72px 24px; }
+      .hero { padding: 100px 24px 140px; }
+      .hero-stats { right: 24px; bottom: 36px; gap: 24px; }
+      .hero-stat-num { font-size: 26px; }
+      .case-study { grid-template-columns: 1fr; }
+      .case-study.reverse .case-study-content { order: 1; }
+      .case-study.reverse .case-study-visual { order: 2; }
+      .writing-grid { grid-template-columns: 1fr; }
+      .expertise-grid { grid-template-columns: 1fr; }
+      .brands-grid { grid-template-columns: repeat(2, 1fr); }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Kayla <span>Emmanuel</span></div>
+    <ul class="nav-links">
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#brands">Brands</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Brand &amp; Growth Marketing</div>
+      <h1 class="hero-headline">Marketing that<br>moves the <em>needle.</em></h1>
+      <p class="hero-sub">15+ years building brands, generating demand, and driving revenue across ecommerce, travel, logistics, and agency environments. I turn content into pipeline and strategy into growth.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-primary">See My Work</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">86<span>/100</span></div>
+        <div class="hero-stat-label">SEO Score</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">1,423<span>+</span></div>
+        <div class="hero-stat-label">Leads Generated</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">15<span>+</span></div>
+        <div class="hero-stat-label">Years Experience</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section class="expertise" id="expertise">
+    <div class="section-eyebrow fade-in">What I Do</div>
+    <h2 class="section-title fade-in">Full-funnel expertise,<br>from brand to close.</h2>
+    <p class="section-intro fade-in">I work across the entire marketing stack -- building the brand story, driving organic and paid traffic, and creating the content that converts visitors into customers.</p>
+    <div class="expertise-grid fade-in">
+      <div class="expertise-card">
+        <div class="expertise-icon">✦</div>
+        <h3>Brand Strategy &amp; Content</h3>
+        <p>Building brand voices and content ecosystems that drive awareness, trust, and inbound demand across every channel.</p>
+        <div class="expertise-tags">
+          <span class="tag">Brand Strategy</span>
+          <span class="tag">Content Strategy</span>
+          <span class="tag">Copywriting</span>
+          <span class="tag">Thought Leadership</span>
+          <span class="tag">SEO Writing</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">◈</div>
+        <h3>Demand Generation &amp; Paid Media</h3>
+        <p>Running integrated campaigns across Google, Meta, LinkedIn, and Bing that generate qualified leads and measurable pipeline.</p>
+        <div class="expertise-tags">
+          <span class="tag">Google Ads</span>
+          <span class="tag">Meta Ads</span>
+          <span class="tag">LinkedIn Ads</span>
+          <span class="tag">CRO</span>
+          <span class="tag">GA4</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon">◎</div>
+        <h3>Web &amp; Digital Marketing</h3>
+        <p>Building and optimizing websites on Webflow, Shopify, WordPress, and Squarespace, with a focus on conversion and SEO performance.</p>
+        <div class="expertise-tags">
+          <span class="tag">Webflow</span>
+          <span class="tag">Shopify</span>
+          <span class="tag">WordPress</span>
+          <span class="tag">Squarespace</span>
+          <span class="tag">SEO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="case-studies" id="work">
+    <div class="section-eyebrow fade-in">Selected Work</div>
+    <h2 class="section-title fade-in">Campaigns &amp; projects<br>with real results.</h2>
+    <p class="section-intro fade-in">A selection of brand, content, and growth work from agency and in-house roles.</p>
+
+    <!-- Case 1: Pilothouse -->
+    <div class="case-study fade-in">
+      <div class="case-study-content">
+        <div class="case-label">Content Marketing · B2B Agency</div>
+        <h3>Pilothouse Digital Brand &amp; Content Program</h3>
+        <p>Joined as Brand Content Manager to own the full content and organic marketing strategy for one of Canada's leading performance marketing agencies. Built the content engine from scratch -- SEO, social, email, blogs, case studies, and thought leadership -- while supporting paid media and client storytelling.</p>
+        <div class="case-metrics">
+          <div class="metric">
+            <div class="metric-num">42<span>→86</span></div>
+            <div class="metric-label">SEO Score</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">1,423<span>+</span></div>
+            <div class="metric-label">Organic Leads</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">$312K<span>+</span></div>
+            <div class="metric-label">Marketing Closes</div>
+          </div>
+        </div>
+        <div class="expertise-tags">
+          <span class="tag">SEO</span><span class="tag">Content Strategy</span><span class="tag">Lead Generation</span><span class="tag">Webflow</span><span class="tag">Email</span>
+        </div>
+      </div>
+      <div class="case-study-visual">
+        <div class="seo-visual">
+          <div class="visual-label" style="margin-bottom:28px;">SEO Performance Lift</div>
+          <div class="seo-bar-wrap">
+            <div class="seo-bar-label">Before</div>
+            <div class="seo-bar-track"><div class="seo-bar-fill" style="width:42%"></div></div>
+          </div>
+          <div class="seo-arrow">↓</div>
+          <div class="seo-bar-wrap">
+            <div class="seo-bar-label">After</div>
+            <div class="seo-bar-track"><div class="seo-bar-fill" style="width:86%"></div></div>
+          </div>
+          <div style="margin-top:28px;">
+            <div class="seo-score">86<span>/100</span></div>
+            <div class="visual-label" style="margin-top:8px;">Current SEO Score</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 2: Crypto Logistics Rebrand -->
+    <div class="case-study reverse fade-in">
+      <div class="case-study-content">
+        <div class="case-label">Brand Rebrand · B2B Logistics</div>
+        <h3>Crypto Logistics Complete Rebrand</h3>
+        <p>Led the full rebrand of Crypto Logistics -- a B2B freight and logistics company -- including new brand positioning, messaging architecture, and a complete website redesign. Simultaneously managed multi-channel paid media across Google, Bing, and LinkedIn, achieving a 35% increase in lead generation and a 15% reduction in event marketing costs.</p>
+        <div class="case-metrics">
+          <div class="metric">
+            <div class="metric-num">35<span>%</span></div>
+            <div class="metric-label">Lead Gen Increase</div>
+          </div>
+          <div class="metric">
+            <div class="metric-num">15<span>%</span></div>
+            <div class="metric-label">Event Cost Savings</div>
+          </div>
+        </div>
+        <div class="expertise-tags">
+          <span class="tag">Brand Strategy</span><span class="tag">Website Redesign</span><span class="tag">Google Ads</span><span class="tag">LinkedIn Ads</span>
+        </div>
+      </div>
+      <div class="case-study-visual coral-bg">
+        <div class="visual-label" style="color:rgba(255,255,255,0.7); font-size:11px; text-align:center; max-width:220px; line-height:1.6;">
+          Full rebrand: positioning, messaging, website, and multi-channel paid media
+        </div>
+        <div style="margin-top:24px; text-align:center;">
+          <div style="font-family:'Playfair Display',serif; font-size:40px; color:#fff; line-height:1;">35%</div>
+          <div style="font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.6); margin-top:6px;">More Leads</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 3: Resort Digital -->
+    <div class="case-study fade-in">
+      <div class="case-study-content">
+        <div class="case-label">Digital Marketing · Travel &amp; Hospitality</div>
+        <h3>Multi-Brand Resort Digital Management</h3>
+        <p>At Sunwing Travel Group, managed website content, development, SEM, and email marketing across 7 hospitality brands and 40+ resort properties simultaneously. Oversaw digital programs for Royalton Luxury Resorts, Memories Resorts &amp; Spa, Planet Hollywood Resorts, Starfish Resorts, Blue Diamond Resorts, and Grand Lido Resort -- developing social media campaigns, promotional newsletters, and marketing collateral across US and international markets.</p>
+        <div class="expertise-tags">
+          <span class="tag">Multi-Brand Management</span><span class="tag">SEM</span><span class="tag">Email Marketing</span><span class="tag">Social Media</span><span class="tag">Content</span>
+        </div>
+      </div>
+      <div class="case-study-visual mid-bg">
+        <div class="visual-label dark" style="margin-bottom:20px;">Brands Managed</div>
+        <ul class="website-list" style="border-color:rgba(0,0,0,0.08);">
+          <li style="border-color:rgba(0,0,0,0.08); color:var(--text);">Royalton Luxury Resorts <span>Social + Web</span></li>
+          <li style="border-color:rgba(0,0,0,0.08); color:var(--text);">Memories Resorts &amp; Spa <span>Social + Web</span></li>
+          <li style="border-color:rgba(0,0,0,0.08); color:var(--text);">Planet Hollywood Resorts <span>Web</span></li>
+          <li style="border-color:rgba(0,0,0,0.08); color:var(--text);">Starfish Resorts <span>Email + Social</span></li>
+          <li style="border-color:rgba(0,0,0,0.08); color:var(--text);">Blue Diamond Resorts <span>Web</span></li>
+          <li style="border-color:rgba(0,0,0,0.08); color:var(--text);">Grand Lido Resort <span>Web</span></li>
+        </ul>
+        <div style="margin-top:16px; font-family:'Playfair Display',serif; font-size:32px; color:var(--navy);">40<span style="color:var(--coral);">+</span></div>
+        <div class="visual-label dark">Properties</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section class="writing" id="writing">
+    <div class="section-eyebrow fade-in">Writing Samples</div>
+    <h2 class="section-title fade-in">Content that educates,<br>ranks, and converts.</h2>
+    <p class="section-intro fade-in">Published articles, strategic campaign content, and promotional writing across B2B and hospitality sectors.</p>
+
+    <div class="writing-grid fade-in">
+      <a class="writing-card" href="https://www.pilothouse.co/post/meta-ads-strategies-for-valentines-day-promotions" target="_blank" rel="noopener">
+        <div class="writing-card-type">SEO Blog · Pilothouse Digital</div>
+        <h3>Meta Ads Strategies for Valentine's Day Promotions</h3>
+        <p>A strategic guide covering Meta advertising tactics for seasonal ecommerce promotions -- targeting, creative strategy, and campaign optimization for peak conversion periods.</p>
+        <div class="writing-card-link">Read Article</div>
+      </a>
+      <a class="writing-card" href="https://www.pilothouse.co/post/meta-andromeda-how-metas-new-ai-shift-is-redefining-ad-performance" target="_blank" rel="noopener">
+        <div class="writing-card-type">Thought Leadership · Pilothouse Digital</div>
+        <h3>Meta Andromeda: How Meta's New AI Shift Is Redefining Ad Performance</h3>
+        <p>An analysis of Meta's Andromeda AI system and its implications for advertisers -- breaking down what the shift means for targeting, delivery, and campaign performance strategy.</p>
+        <div class="writing-card-link">Read Article</div>
+      </a>
+    </div>
+
+    <div class="writing-newsletter fade-in">
+      <div class="writing-card-type">Email Marketing · Travel &amp; Hospitality</div>
+      <h3>Promotional Email &amp; Newsletter Campaigns</h3>
+      <p>Designed and wrote promotional newsletters and campaign emails for multiple resort brands including CHIC Punta Cana (destination wedding campaigns), BD Agent Rewards (event announcements), and Starfish Resorts (Cuba promotions). Also produced printed marketing collateral -- flyers, pull-out banners, and promotional video narration.</p>
+      <div class="newsletter-samples">
+        <span class="newsletter-tag">CHIC Punta Cana — Destination Wedding</span>
+        <span class="newsletter-tag">BD Agent Rewards — Caribbean Pride Event</span>
+        <span class="newsletter-tag">Starfish Resorts — Cuba Promotion</span>
+        <span class="newsletter-tag">Print Collateral &amp; Signage</span>
+        <span class="newsletter-tag">Promotional Video Narration</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="brands" id="brands">
+    <div class="section-eyebrow fade-in">Brands &amp; Clients</div>
+    <h2 class="section-title fade-in">Worked with brands<br>across industries.</h2>
+    <p class="section-intro fade-in">From global resort chains to B2B logistics and performance marketing agencies -- a diverse range of sectors and brand challenges.</p>
+    <div class="brands-grid fade-in">
+      <div class="brand-card">
+        <div class="brand-industry">Performance Marketing</div>
+        <div class="brand-name">Pilothouse Digital</div>
+        <div class="brand-desc">Brand Content Manager. Content strategy, SEO, lead generation, Webflow.</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-industry">B2B Logistics</div>
+        <div class="brand-name">Sealion Cargo &amp; Crypto Logistics</div>
+        <div class="brand-desc">Full rebrand, paid media, 35% lead gen increase.</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-industry">Travel &amp; Hospitality</div>
+        <div class="brand-name">Royalton Luxury Resorts</div>
+        <div class="brand-desc">Social media campaigns, website management, US-based audience marketing.</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-industry">Travel &amp; Hospitality</div>
+        <div class="brand-name">Memories Resorts &amp; Spa</div>
+        <div class="brand-desc">Social media, promotional campaigns, website content management.</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-industry">Travel &amp; Hospitality</div>
+        <div class="brand-name">Planet Hollywood Resorts</div>
+        <div class="brand-desc">Website creation and ongoing content management.</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-industry">Healthcare / eCommerce</div>
+        <div class="brand-name">Medica Depot</div>
+        <div class="brand-desc">Social media campaigns for international and US-based customers.</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-industry">Sports &amp; Lifestyle</div>
+        <div class="brand-name">Nike UPLAY Canada</div>
+        <div class="brand-desc">Social media content and community marketing.</div>
+      </div>
+      <div class="brand-card">
+        <div class="brand-industry">Food &amp; Beverage</div>
+        <div class="brand-name">Paramount Fine Foods</div>
+        <div class="brand-desc">National campaigns, sponsorships, POS materials, and event marketing.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="section-eyebrow fade-in">Get in Touch</div>
+    <h2 class="section-title fade-in">Let's build something great.</h2>
+    <p class="contact-sub fade-in">Open to senior marketing roles, brand partnerships, and freelance engagements. Let's talk about what you're building.</p>
+    <div class="contact-links fade-in">
+      <a href="mailto:emmanuel.kayla@gmail.com" class="btn-primary">emmanuel.kayla@gmail.com</a>
+      <a href="https://www.linkedin.com/in/hwc-kaylaemmanuel/" target="_blank" rel="noopener" class="btn-outline">LinkedIn Profile</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Kayla Emmanuel. All rights reserved.</p>
+    <a href="mailto:emmanuel.kayla@gmail.com">emmanuel.kayla@gmail.com</a>
+  </footer>
+
+  <script>
+    // Scroll fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.classList.add('visible');
+          observer.unobserve(el.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
